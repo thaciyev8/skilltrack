@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillTrack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<section id="landing">
+  <header class="top">
+    <div class="logo"><span class="mark"></span>SkillTrack</div>
+    <button class="btn ghost" data-open="signup">Sign up</button>
+  </header>
+  <div class="hero">
+    <div>
+      <h1>Small sessions.<br>Big streaks.</h1>
+      <p>Log what you practiced in under 30 seconds. Watch your consistency turn into a heatmap you actually want to fill.</p>
+      <div class="row">
+        <button class="btn" id="guestBtn">Try as guest</button>
+        <button class="btn ghost" data-open="signup">Create account</button>
+      </div>
+    </div>
+    <div class="demo" id="demoHeat" aria-hidden="true"></div>
+  </div>
+  <ul class="features">
+    <li><b>Track skills</b>Give each skill a color and a goal.</li>
+    <li><b>Keep streaks</b>See consecutive days per skill and overall.</li>
+    <li><b>Hit your pace</b>Weekly or total-hours goals with a progress ring.</li>
+  </ul>
+</section>
+
+
+<section id="app" hidden>
+  <header class="top">
+    <div class="logo"><span class="mark"></span>SkillTrack</div>
+    <div class="row">
+      <button class="btn" data-open="log">+ Log session</button>
+      <button class="avatar" id="avatar" title="Log out" aria-label="Log out"></button>
+    </div>
+  </header>
+  <main>
+    <h2 id="greeting"></h2>
+    <p class="sub" id="subline"></p>
+    <div class="grid">
+      <aside class="card side">
+        <small>Most practiced</small>
+        <h3 id="topSkill">—</h3>
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle id="ringFg" cx="60" cy="60" r="52" class="fg"/></svg>
+          <div><b id="ringPct">0%</b><span>of weekly goal</span></div></div>
+        <div class="pair">
+          <div class="mini"><b id="totalH">0h</b><span>Total hours</span></div>
+          <div class="mini"><b id="streak">0</b><span>Day streak</span></div>
+        </div>
+        <p class="muted" id="lastSession"></p>
+      </aside>
+      <div class="rightcol">
+        <div class="skills" id="skills"></div>
+        <div class="card">
+          <div class="between"><h3>Practice activity</h3><span class="muted">Last 18 weeks</span></div>
+          <div class="heat" id="heat"></div>
+        </div>
+        <div class="card">
+          <div class="between"><h3>Recent sessions</h3></div>
+          <ul class="list" id="recent"></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+
+<dialog id="logDlg">
+  <form id="logForm" method="dialog">
+    <h3>Log session</h3>
+    <label>Skill</label>
+    <div class="chips" id="logSkills"></div>
+    <label>Duration</label>
+    <div class="chips" id="logDur"></div>
+    <div class="two">
+      <div><label for="logMin">Minutes</label><input id="logMin" type="number" min="1" max="600" required></div>
+      <div><label for="logDate">Date</label><input id="logDate" type="date" required></div>
+    </div>
+    <label for="logNote">Note (optional)</label>
+    <input id="logNote" type="text" maxlength="120" placeholder="What did you work on?">
+    <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Save session</button></div>
+  </form>
+</dialog>
+
+
+<dialog id="skillDlg">
+  <form id="skillForm" method="dialog">
+    <h3 id="skillTitle">New skill</h3>
+    <label for="skName">Name</label>
+    <input id="skName" type="text" maxlength="30" required>
+    <label>Color</label>
+    <div class="chips" id="skColors"></div>
+    <div class="two">
+      <div><label for="skType">Goal</label>
+        <select id="skType"><option value="weekly">Hours per week</option><option value="total">Total hours</option><option value="none">No goal</option></select></div>
+      <div><label for="skGoal">Hours</label><input id="skGoal" type="number" min="1" max="10000" value="5"></div>
+    </div>
+    <div class="actions"><button type="button" class="btn danger" id="skDelete" hidden>Delete</button><span class="grow"></span><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Save skill</button></div>
+  </form>
+</dialog>
+
+
+<dialog id="signupDlg">
+  <form id="signupForm" method="dialog">
+    <h3>Create account</h3>
+    <label for="suName">Your name</label>
+    <input id="suName" type="text" required maxlength="30">
+    <label for="suEmail">Email</label>
+    <input id="suEmail" type="email" required>
+    <p class="muted">Demo only: your data stays in this browser.</p>
+    <div class="actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Start tracking</button></div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
